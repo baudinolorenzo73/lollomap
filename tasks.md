@@ -1,43 +1,31 @@
-# Attività 4.1
+# Attività
 
-## Estensione 4.3.1
+- [x] Importazione screenshot e file ScreenAI, analisi facoltativa e archiviazione da valutare.
+- [x] Conservazione immagine e analisi originale con backup schema 3.
+- [x] Persistenza estesa browser e limiti espliciti per immagini/archivi.
+- [x] Sorgenti ScreenAI 1.8 e test del contratto di esportazione.
+- [x] Test Python/JavaScript di importazione, payload vision, backup e riservatezza dei log.
+- [ ] Compilazione e prova Windows di ScreenAI 1.8, prove fisiche browser e provider vision reali.
 
-- [x] Sostituire i grandi pulsanti del navigatore con un dock flottante compatto a cinque comandi.
-- [x] Ridurre le statistiche permanenti a distanza, tempo e punti GPS, conservando le altre in un pannello espandibile.
-- [x] Disegnare la linea della registrazione in tempo reale e ripristinarla dopo la riapertura.
-- [x] Aggiungere colore e spessore configurabili con anteprima immediata e persistenza locale.
-- [x] Verificare sintassi JavaScript, struttura PWA e contenuto del pacchetto.
-- [ ] Collaudo fisico su telefono: GPS reale, leggibilità al sole, tema giorno/notte e uso con guanti.
+- [x] Tema scuro/chiaro/sistema e preferenza persistente.
+- [x] Schede repository, link e idee con campi di riutilizzo e tag.
+- [x] Raccolte separate e importazione repository pubblici del proprio account.
+- [x] Ricerca GitHub con archiviazione e ricerca web esterna.
+- [x] Controllo aggiornamenti repository e aggiornamento app separato.
+- [x] Migrazione schema, validazione Python ed esportazioni dei nuovi campi.
+- [x] Test automatici dei nuovi flussi; prove visive e account reali da completare (VERIFICA.md).
 
-## Estensione 4.3.2
+- [x] Catalogo degli errori con cause e rimedi, guida nell’interfaccia e pulsante Impostazioni.
+- [x] Rilevazione chiave/modello IA mancanti e guida a Client ID/token Google.
+- [x] Collegamento Google con controllo dei permessi e durata del token.
+- [x] Log automatici con esportazione, limiti e filtro dei campi sensibili.
+- [x] Test degli errori e della riservatezza dei log.
+- [x] Pulsanti di verifica delle credenziali con richieste in sola lettura e relativi test simulati.
 
-- [x] Uniformare HUD e controlli della mappa al dock flottante.
-- [x] Trasformare menu e pannello strumenti in gruppi flottanti compatti.
-- [x] Uniformare barre delle viste, bussola, modali e comandi secondari.
-- [x] Applicare lo stesso sistema al modulo Campo incorporato.
-- [x] Conservare una variante chiara ad alto contrasto.
-- [ ] Verificare sul telefono gli ingombri con tastiera, orientamento orizzontale e caratteri ingranditi.
-
-## Estensione 4.3.3
-
-- [x] Nascondere il riquadro di stampa all'avvio e aggiungere il relativo interruttore grafico.
-- [x] Eliminare il comando REG duplicato e usare il pulsante inferiore per aprire la registrazione.
-- [x] Spostare la bussola nei comandi superiori e rimuovere il 3D dalla colonna mappa.
-- [ ] Verificare sul telefono posizione e dimensione dei nuovi comandi.
-
-## Estensione 4.3.4
-
-- [x] Sostituire le icone PWA con il logo ufficiale «Oltre il Sentiero — con Lollo».
-- [x] Aggiungere versione visibile e comando unico «Installa e aggiorna» nel menu.
-- [x] Eliminare i vecchi pulsanti PWA flottanti dalla mappa.
-- [ ] Verificare sul telefono la nuova icona dopo pubblicazione e nuova installazione.
-
-- [x] Definire archivio unico e politica di pulizia dei dati di prova.
-- [x] Migrare soltanto impostazioni, ID client e chiavi API.
-- [x] Rinominare il database in `lollomap_pro`.
-- [x] Collegare i comandi Campo al registratore del Navigatore.
-- [x] Archiviare automaticamente le tracce fermate con coda di sicurezza.
-- [x] Eliminare il service worker e il manifest secondari durante l'uso integrato.
-- [x] Aggiornare backup, importazione e cartella Google Drive a LolloMap Pro.
-- [x] Aggiornare versione, documentazione e test automatici.
-- [ ] Collaudo fisico su telefono: GPS, sensori bussola, installazione, riapertura offline e sincronizzazione Drive.
+- [x] Conservazione della versione del catalogo e descrizione GitHub separata.
+- [x] Selezioni esplicite, filtro per stato, rapporti nel dettaglio.
+- [x] Navigazione semplificata e dettaglio per telefono.
+- [x] Uscita senza obbligo Drive e recupero dei conflitti locali.
+- [x] Aggiornamento PWA e documentazione.
+- [x] Collaudo automatico di persistenza, logica applicativa e service worker.
+- [ ] Prove reali browser/telefono e OAuth/IA (vedere VERIFICA.md).

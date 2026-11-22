@@ -1,52 +1,45 @@
-# LolloMap Pro 4.1 — unificazione dati e registrazione
+# Repo Atlas 1.5.0 — obiettivi
 
-## Estensione 4.3.1 — dock compatto e traccia dal vivo
+## Estensione 1.5.0 — screenshot e ScreenAI
 
-- La navigazione lascia la mappa come elemento principale e usa un dock inferiore flottante con cinque comandi essenziali.
-- Distanza, tempo e numero di punti GPS restano sempre visibili; velocità, quota, salita, precisione, tramonto e satelliti sono espandibili.
-- Durante la registrazione il percorso acquisito compare subito sulla mappa e resta visibile durante la pausa e dopo la riapertura.
-- Colore e spessore della linea sono modificabili, salvati sul dispositivo e applicati immediatamente.
-- Tema notte e tema giorno mantengono controlli opachi, leggibili e ad alto contrasto.
+- Cattura tramite caricamento/incolla di PNG, JPEG o WebP; analisi facoltativa con modello vision configurato; archiviazione senza IA possibile.
+- Importazione del formato screenai.repo-atlas versione 1. Conservare immagine inviata al modello, analisi iniziale, prompt, modello/provider e data. Ignorare altri campi, incluse credenziali.
+- Schede nella raccolta Schermate da valutare, con stato Da controllare e campi di riutilizzo/progetto già esistenti.
+- Conservare l’analisi originale separata da testo corretto, successive analisi e note. Non eseguire istruzioni visibili nelle schermate.
+- Sorgenti ScreenAI 1.8: menu dedicato ed esportazione con immagine; cronologia senza immagine non esportabile come falsa cattura.
+- Immagini massimo 4 MB; archivio 64 MB; backup schema 3 compatibile in lettura con 1 e 2. Copia browser estesa in IndexedDB e backup JSON portabile completo.
+- Log privi di immagini e analisi; screenshot inviati solo dopo azione esplicita. Nessuna compilazione Windows dichiarata senza evidenza.
 
-## Estensione 4.3.2 — sistema flottante unificato
+## Estensione 1.4.0
 
-- Lo stile del dock GPS viene applicato a mappa principale, HUD, controlli mappa, menu, pannello strumenti, finestre a tutto schermo, modali e modulo Campo.
-- Le superfici restano opache e compatte, con bordi ciano sottili e gruppi di comandi separati dalla mappa.
-- Il tema giorno conserva la stessa struttura usando superfici bianche, testo scuro e bordi petrolio.
-- Nessun comando o dato viene eliminato; cambia soltanto la presentazione.
+1. Archivio di idee riutilizzabili: repository GitHub, link web e idee senza fonte; titolo, riutilizzo, progetto collegato e tag ricercabili e persistenti.
+2. Distinguere progetti da controllare e miei progetti: questi ultimi sono i repository il cui proprietario coincide con l’account GitHub configurato. Importazione dei repository pubblici senza sostituire schede esistenti.
+3. Ripristinare ricerche web e GitHub visibili. Ricerca GitHub in app con archiviazione; ricerca web esterna con istruzioni per conservare il link.
+4. Tema scuro/chiaro/sistema salvato. Leggibilità e contrasto per schede, dialoghi, moduli, errori e selezioni.
+5. Aggiornamenti dei repository tramite push/commit, base di confronto iniziale e collegamento al confronto. Aggiornamento dell’app distinto, senza ricaricare con modifiche non salvate.
+6. Importare schema 1, scrivere schema 2 senza perdere dati precedenti. Il server valida i tipi, gli identificativi e gli URL HTTP/HTTPS; rifiuta schemi pericolosi e credenziali negli URL.
+7. IA, verifiche credenziali, log, backup ed esportazioni precedenti restano disponibili. Per idee e web l’IA legge solo il contenuto salvato; nessuna lettura automatica di pagine.
 
-## Estensione 4.3.3 — mappa libera e comandi unici
+## Estensione 1.3.1 — errori e diagnostica
 
-- Il riquadro rosso di stampa è nascosto all'avvio e si mostra soltanto dal pulsante rettangolare.
-- Il comando REG duplicato nell'HUD è rimosso; la registrazione si apre dal pulsante rosso in basso a sinistra.
-- La bussola è disponibile direttamente nella barra superiore della mappa.
-- Il pulsante 3D non occupa più la colonna dei comandi mappa; la funzione avanzata resta nel menu strumenti.
+- Verifica preventiva di modello, chiave IA e Client ID Google. Nessuna chiamata IA se manca un requisito.
+- Distinguere i problemi di configurazione, autenticazione, consenso, quota, rete e persistenza; indicare una soluzione concreta.
+- Il token Google è ottenuto tramite consenso, resta in memoria e non viene chiesto in un campo manuale. Controllare token assente, scadenza e permessi.
+- Esportazione di log JSON tramite pulsanti in errore, impostazioni e backup. Conservare al massimo 300 eventi nel browser; sul server ruotare il file oltre 512 KB mantenendo una copia precedente.
+- Escludere dai log chiavi, token, contenuti delle schede, nomi modello, URL, messaggi grezzi dei servizi e stack completi. Includere solo metadati autorizzati; per errori browser includere script noto e numeri di riga/colonna.
+- Conservare compatibilità con la versione 1.3.0 e mantenere le sue correzioni.
+- Aggiungere verifiche effettive per chiave IA/Ollama, token GitHub e accesso Google tramite richieste in sola lettura; dichiarare i limiti del risultato (nessuna generazione, nessun file creato, credito non garantito).
 
-## Estensione 4.3.4 — identità e aggiornamenti
+Base: commit 717885ff5ac7002c39e9579d8e4d7406aada2f01, versione 1.2.0.
 
-- L'icona installabile usa il logo ufficiale «Oltre il Sentiero — con Lollo» in formati PWA normale e maskable.
-- Il menu mostra sempre il numero di versione installato.
-- Il comando unico «Installa e aggiorna» installa la PWA quando Chrome lo consente, applica un aggiornamento già pronto oppure controlla se ne esiste uno nuovo.
-- I comandi di installazione e aggiornamento non occupano più una barra flottante sopra la mappa.
+1. Conservare seedVersion dopo salvataggio e riapertura: una scheda predefinita eliminata non deve ricomparire.
+2. I comandi collettivi richiedono una selezione visibile; cambiare filtro annulla la selezione.
+3. Aggiornare GitHub conserva la descrizione personale; la descrizione remota viene conservata separatamente.
+4. Mostrare i rapporti di controllo già salvati nel dettaglio.
+5. Concludere una sessione con file salvato; Drive può essere richiesto esplicitamente.
+6. Separare catalogo, aggiunta, backup/esportazioni e impostazioni. Su telefono mostrare elenco e dettaglio in viste distinte.
+7. Conservare compatibilità JSON schema 1, note, README, analisi, configurazione e chiavi escluse dai backup.
+8. Consentire di rileggere la revisione locale dopo un conflitto senza aggirare la protezione delle altre finestre.
+9. Conservare avvio offline e percorsi relativi per GitHub Pages.
 
-Un solo pacchetto, una sola PWA, un solo service worker e un solo archivio operativo `lollomap_pro` per punti, media, tracce, diario, luoghi e impostazioni Campo. Il Navigatore della mappa è l'unico registratore GPS: i comandi della sezione Campo lo controllano e le tracce concluse vengono archiviate automaticamente.
-
-## Requisiti
-
-1. Conservare mappe, navigazione, pianificazione, stampa georiferita, vettori, rilievo 3D, catalogo naturalistico, strumenti Campo, bussola e azimut.
-2. Eliminare al primo avvio i punti, le tracce, le mappe offline e gli archivi di prova delle versioni precedenti.
-3. Conservare, quando leggibili, preferenze, ID client Google e chiavi API del vecchio archivio.
-4. Usare il database `lollomap_pro`; nessuna importazione automatica dei dati legacy.
-5. Usare soltanto il registratore del Navigatore. Una traccia fermata deve entrare nell'archivio comune senza esportazioni manuali.
-6. Usare un solo service worker, quello alla radice. Il modulo Campo non deve registrarne uno proprio quando è incorporato.
-7. Backup completo nel formato LolloMap Pro; configurazione sensibile esportabile separatamente con password.
-8. Restare installabile da GitHub Pages e utilizzabile offline dopo il primo caricamento; i servizi remoti richiedono rete.
-
-## Accettazione
-
-- Il primo avvio 4.1 imposta il marcatore di reset e rimuove gli archivi di prova una sola volta.
-- Il database aperto dal Catalogo si chiama `lollomap_pro`.
-- I pulsanti registra di Mappa e Campo comandano lo stesso stato GPS.
-- Stop archivia la traccia; Cancella la rimuove anche dall'archivio comune.
-- Nessun manifest o service worker secondario viene attivato dal modulo Campo incorporato.
-- Test sintattici, test azimut, controlli PWA e ZIP superano.
+Le API IA, OAuth e download esterni restano soggetti ai servizi reali. Nessuna pubblicazione automatica.

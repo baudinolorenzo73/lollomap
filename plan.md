@@ -1,14 +1,14 @@
-# Piano tecnico 4.1
+# Piano
 
-- Mantenere la shell cartografica esistente per non rischiare regressioni su stampa, 3D, mappe e navigazione.
-- Rendere `lollomap_pro` l'archivio persistente comune del modulo Catalogo/Campo.
-- All'avvio iniziale leggere soltanto `kv/settings` dal vecchio database, quindi cancellare database, cache e dati geografici legacy. Trasferire le impostazioni al nuovo database alla prima apertura del modulo Campo.
-- Inoltrare i comandi di registrazione Campo al Navigatore tramite il ponte same-origin già verificato.
-- Convertire la registrazione del Navigatore nel formato traccia comune e accodarla finché il database non conferma il salvataggio.
-- Rinominare backup e cartella Drive in LolloMap Pro. Non importare automaticamente la vecchia cartella Drive.
-- Disabilitare manifest e registrazione service worker secondari nel modulo incorporato; il service worker radice precache tutti i file.
-- Incrementare versione e cache a 4.1.0, eseguire verifiche statiche, test applicativi esistenti e controllo ZIP.
+Estensione 1.5.0: captures.js gestisce importazione e archiviazione; browser-draft.js conserva grandi copie di emergenza in IndexedDB. server.py valida immagini incorporate e prepara richieste vision ai provider già configurati. ScreenAI esporta un contratto JSON indipendente dalle credenziali; nessun collegamento HTTP automatico fra le app. Aggiornamento schema 3 e controlli di compatibilità/salvataggio.
 
-## Ripristino
+Estensione 1.4.0: model.js gestisce tipi e appartenenza; appearance.js applica il tema prima del caricamento dell’interfaccia; discovery.js gestisce ricerca, importazione dei repository pubblici e aggiornamento app. app.js mantiene catalogo, persistenza, editor ed esportazioni. Migrazione incrementale schema 1 → 2 con nuovi campi; nessuna dipendenza aggiunta. Ricerca GitHub tramite API ufficiale e ricerca web in scheda esterna.
 
-La 4.0.0 resta recuperabile dal precedente ZIP. La 4.1.0 è intenzionalmente incompatibile con i dati di prova legacy; la configurazione cifrata `.atlcfg` resta importabile.
+Estensione 1.3.1: catalogo errori in errors.js; log ed esportazione in diagnostics.js; stato configurazione e consenso Google; classificazione degli errori remoti lato Python senza inoltrare messaggi che possono contenere chiavi. Test simulati di tutte le nuove condizioni e dei metadati esportati; nessuna chiamata con credenziali reali.
+
+- Correggere la validazione Python preservando seedVersion e descrizione remota.
+- Separare selezione collettiva ed esportazioni, mantenere il backup completo indipendente dai filtri.
+- Introdurre filtro per stato, navigazione e vista mobile del dettaglio; spostare i CSS in styles.css.
+- Correggere ripristino della copia browser e aggiungere rilettura del file locale.
+- Aggiornare cache, documentazione e versione senza eliminare dati applicativi.
+- Verificare salvataggi, conflitti, filtri, descrizioni, rapporti, uscita e riavvio offline con test mirati.
