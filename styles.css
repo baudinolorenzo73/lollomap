@@ -57,3 +57,5 @@ header{padding-top:22px;padding-bottom:22px}header p{max-width:640px}.app-nav{ma
 #apiView .ai-testa{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
 #apiView .ai-desc{margin:6px 0;font-size:13.5px;color:var(--soft);overflow-wrap:anywhere}
 #apiView .ai-scheda code{font-size:11px;word-break:break-all}
+
+.add-choices{display:grid;gap:10px;margin:12px 0}.add-choices button{min-height:52px;font-size:1.05em;text-align:left}.app-nav button.primary{margin-left:auto}#discoverBackBtn{margin-bottom:8px}

@@ -48,10 +48,11 @@ function pass(name){checks++;console.log('PASS '+name)}
   run("prefs={provider:'groq',model:'example',googleClient:''};session.apiKey='SECRET_AI';session.githubKey='SECRET_GITHUB';chosen.clear();chosen.add('demo/one')");
   const backup=run('JSON.stringify(snapshot())');assert(!backup.includes('SECRET'));assert.equal(JSON.parse(backup).repositories.length,2);assert.equal(run('targets().length'),1);
   pass('Full backup independent of selection; API secrets excluded');
-  run('fileGeneration=generation;driveGeneration=-1;storageStatus()');assert.equal(nodes.get('finishExitBtn').disabled,false);
-  nodes.get('exitRequireDrive').checked=true;run('storageStatus()');assert.equal(nodes.get('finishExitBtn').disabled,true);
-  run('driveGeneration=generation;storageStatus()');assert.equal(nodes.get('finishExitBtn').disabled,false);
-  pass('File-only exit; explicit Drive requirement respected');
+  run("prefs.googleClient='';fileGeneration=generation;driveGeneration=-1;storageStatus()");assert.doesNotMatch(nodes.get('saveStatus').textContent,/Drive/);
+  run("prefs.googleClient='abc.apps.googleusercontent.com';storageStatus()");assert.match(nodes.get('saveStatus').textContent,/Drive: backup da fare/);
+  run('driveGeneration=generation;storageStatus()');assert.match(nodes.get('saveStatus').textContent,/Drive: copia confermata/);
+  run("prefs.googleClient=''");
+  pass('Un solo Salva: Drive compare nello stato solo se Google è collegato');
   run("showView('backup')");assert.equal(nodes.get('catalogView').hidden,true);assert.equal(nodes.get('backupView').hidden,false);assert.match(nodes.get('exportScope').textContent,/1 schede/);
   run("formDirty=true;confirm=()=>false;$('editor').showModal();requestClose($('editor'))");assert.equal(nodes.get('editor').open,true);
   run("confirm=()=>true;requestClose($('editor'))");assert.equal(nodes.get('editor').open,false);

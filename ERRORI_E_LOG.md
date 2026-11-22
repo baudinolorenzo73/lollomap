@@ -45,7 +45,6 @@ In caso di problema: Esporta log diagnostico e invia il JSON insieme al pulsante
 | GOOGLE_STORAGE | Spazio o limite di archiviazione Google raggiunto | Controlla lo spazio disponibile e i limiti del tuo account Drive. Conserva intanto il backup JSON sul dispositivo. |
 | GOOGLE_LIBRARY | Accesso Google non caricato | Controlla Internet e gli eventuali blocchi del browser per accounts.google.com. Poi riprova il collegamento. |
 | GOOGLE_VERIFY | Backup Drive non verificato | Il file potrebbe essere stato creato, ma la conferma è incompleta. Controlla Drive prima di riprovare per evitare copie duplicate. Il backup rimane da verificare. |
-| SHEETS_PARTIAL | Foglio creato, dati non confermati | Apri Google Sheets e controlla il foglio più recente. La creazione è riuscita, ma il caricamento dei dati è fallito. Esporta intanto un XLSX. |
 | GITHUB_AUTH | Token GitHub non accettato | Il token è facoltativo per repository pubblici. Reinserisci un token valido oppure svuota il campo per continuare senza token, con limiti di richieste inferiori. |
 | GITHUB_TOKEN_MISSING | Non hai inserito un token GitHub | Per verificarlo incolla il token in Impostazioni. Per usare i repository pubblici puoi anche lasciare il campo vuoto: in quel caso non c’è un token da verificare. |
 | GITHUB_NOT_FOUND | Repository non trovato o non accessibile | Controlla proprietario e nome. Un repository privato o senza permessi può apparire come non trovato. Il controllo ZIP di questa app supporta soltanto repository pubblici. |

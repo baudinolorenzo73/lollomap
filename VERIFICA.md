@@ -1,5 +1,10 @@
 # Verifica
 
+## Controlli 1.10.0 (ristrutturazione)
+- node tests/app.cjs, sw.cjs, api.cjs, ia.cjs e menu.cjs superati.
+- menu.cjs: 3 voci + «+ Aggiungi», idea/link/foto, Cerca dentro Archivio, Impostazioni dal backup, esportazioni JSON/Excel/PDF, 💾 Salva (solo file senza Google; file + Drive con Google, con Drive simulato), nessuno scorrimento orizzontale a 390 px.
+- Non verificato con un account reale: il backup Drive dal nuovo pulsante Salva.
+
 ## Controlli 1.9.0 (assistente PC rimosso)
 - node tests/app.cjs, tests/sw.cjs, tests/api.cjs e tests/ia.cjs superati.
 - IA dal browser provata con provider simulato (Groq): intestazione Authorization, corpo della richiesta, immagine, errori mappati; nessuna chiamata a ./api/ né a localhost:8765.

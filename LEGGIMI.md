@@ -26,7 +26,7 @@ Il passaggio fra le due app in questa versione avviene **tramite file**: non è 
 
 Massimo **4 MB per immagine**, **64 MB per archivio** e 5000 schede. Se l’immagine è troppo grande viene rifiutata senza ricomprimerla silenziosamente. Ritagliala o scegli una qualità inferiore in ScreenAI.
 
-Il backup JSON completo e il backup Drive includono le immagini e l’analisi originale. CSV/XLSX/PDF restano riepiloghi testuali: non sostituiscono il JSON. Le schermate non sono incluse nei log diagnostici. Nel browser la copia di emergenza estesa usa IndexedDB; la sua disponibilità dipende da spazio e permessi del browser. Mantieni comunque un backup su file.
+Il backup JSON completo e il backup Drive includono le immagini e l’analisi originale. XLSX/PDF restano riepiloghi testuali: non sostituiscono il JSON. Le schermate non sono incluse nei log diagnostici. Nel browser la copia di emergenza estesa usa IndexedDB; la sua disponibilità dipende da spazio e permessi del browser. Mantieni comunque un backup su file.
 
 Si importa schema 1/2/3 e si scrive **schema 4**. Prima di aggiornare salva un backup JSON completo.
 
@@ -111,20 +111,20 @@ Il catalogo ha ora un archivio principale su file JSON e una copia completa su G
 Dalla 1.9.0 non esiste più l'assistente PC (server.py, AVVIA_WINDOWS.bat, avvia.sh): LolloLab è solo browser e PWA.
 
 1. Il catalogo vive nel browser, con una copia di emergenza anche in IndexedDB.
-2. Il file lo salvi tu, **a ogni chiusura**: premi **Salva ed esci** (oppure Backup ed esportazioni → **Salva file completo**). Nei browser che lo permettono si sceglie il file e lo si riscrive; sugli altri parte un download di `Repo_Atlas_catalogo.json` e va confermato dopo averlo controllato.
+2. Il file lo salvi tu, **a ogni chiusura**: premi **💾 Salva** in alto: scrive il file completo e, se hai collegato Google, anche la copia su Drive. Nei browser che lo permettono si sceglie il file e lo si riscrive; sugli altri parte un download di `Repo_Atlas_catalogo.json` e va confermato dopo averlo controllato.
 3. Lo stato in alto dice «○ Da salvare su file» finché il file non è aggiornato, e torna così a ogni modifica.
 4. Se chiudi la pagina con modifiche non salvate, il browser chiede conferma. L'avviso dipende dal browser e non compare con la chiusura forzata di Android.
 5. Per riprendere il lavoro su un altro dispositivo: **Apri archivio JSON**.
 
 Se hai ancora una cartella `data/` della vecchia versione, il suo `catalogo.json` si apre con **Apri archivio JSON**: il formato è lo stesso.
 
-## Salva ed esci
+## Come chiudere
 
-Il pulsante apre due passaggi distinti:
+**💾 Salva** (in alto, sempre visibile) fa tutto in un colpo:
 
-- **1. Salva file completo**: verifica il salvataggio su disco; nell’uso statico propone un file JSON scelto dall’utente.
-- **2. Salva su Drive**: passaggio facoltativo; autorizza Google e carica un nuovo JSON completo con data e ora nel nome.
-- **Concludi sessione**: disponibile quando il file corrisponde alla versione corrente. Spuntando “Richiedi anche una copia Drive” occorre anche quel backup. Il messaggio finale invita a chiudere la scheda; l’app non termina il server.
+- **File completo**: nei browser compatibili scrive il file scelto da te; sugli altri parte un download da confermare dopo averlo controllato.
+- **Drive**: solo se hai collegato Google (Impostazioni → Google Drive): carica anche un nuovo JSON completo con data e ora nel nome.
+- Lo stato «○ Da salvare su file» in alto resta finché il file non corrisponde alla versione corrente.
 
 Il backup completo comprende sempre tutte le schede, anche quelle nascoste dai filtri o non selezionate: descrizioni, categorie, stati, priorità, note, metadati GitHub, README, analisi IA, rapporti di controllo, provider/modello e Client ID Google.
 
@@ -132,21 +132,21 @@ Sono escluse chiavi API, token GitHub e credenziali OAuth. Le chiavi vanno reins
 
 Il browser può mostrare un avviso alla chiusura se mancano salvataggi o ci sono operazioni in corso. Questo avviso non è garantito su tutti i dispositivi, specialmente dopo una chiusura forzata su Android: non viene mai avviato un caricamento Drive affidandosi all’ultimo istante di chiusura.
 
-## Google Drive e Sheets
+## Google Drive
 
 L’app scaricata non eredita l’accesso Drive di ChatGPT. Per attivare i pulsanti diretti:
 
-1. In un tuo progetto Google Cloud abilita **Google Drive API**; abilita anche **Google Sheets API** se vuoi esportare in Sheets.
+1. In un tuo progetto Google Cloud abilita **Google Drive API**.
 2. Configura consenso OAuth ed eventuali utenti di test.
 3. Crea un Client ID OAuth per applicazione web, autorizzando l’origine esatta dell’app: l’origine HTTPS di GitHub Pages (https://baudinolorenzo73.github.io).
 4. Inserisci il Client ID in Configurazione e salva. Non serve un client secret.
-5. Usa Backup completo su Drive o Salva ed esci e scegli l’account nel consenso Google.
+5. Premi 💾 Salva e scegli l’account nel consenso Google.
 
 Per il backup viene richiesto il permesso drive.file, limitato ai file creati/aperti tramite questa app. Ogni backup crea un nuovo JSON datato in Il mio Drive. La creazione e la dimensione del file vengono verificate con una rilettura dei metadati prima di mostrare **copia confermata**. Se rete o autorizzazione falliscono, Drive rimane **backup da fare** e la copia locale resta disponibile.
 
 Per riaprire un backup remoto scaricalo da Drive e usa **Apri archivio JSON**. Non esiste ancora una ricerca dei backup Drive dentro Repo Atlas.
 
-Le esportazioni **Google Sheets** restano rapporti separati: creare un foglio non sostituisce il backup JSON completo. In alternativa carica un XLSX in Drive e aprilo con Google Sheets.
+Per un foglio di calcolo esporta in **Excel (.xlsx)**: si apre anche con Google Sheets dopo averlo caricato su Drive.
 
 ## Uso statico, GitHub Pages e telefoni
 
@@ -173,7 +173,7 @@ Il vecchio «Scarica e controlla» (ZIP del repository) è stato tolto con l’a
 ## Esportazioni e compatibilità
 
 - **File completo / Drive**: archivio completo e configurazione non segreta, indipendente dai filtri.
-- **Esporta selezione JSON, Excel, CSV, PDF e Sheets**: usano le schede selezionate; senza selezione usano i risultati filtrati.
+- **Esporta selezione JSON, Excel e PDF**: usano le schede selezionate; senza selezione usano i risultati filtrati.
 - XLSX: vero Office Open XML senza librerie esterne, celle testuali; massimo Excel 32767 caratteri per cella. Il JSON conserva anche i testi più lunghi.
 - PDF: Stampa / PDF apre la stampa del browser, quindi scegli Salva come PDF. Comprende descrizioni, note e analisi, senza README.
 - Importazioni: JSON massimo 10 MB e 5000 schede. I JSON v1.0 sono compatibili; le chiavi API non vengono importate.

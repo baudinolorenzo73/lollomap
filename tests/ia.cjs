@@ -60,8 +60,7 @@ const PNG='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAA
     assert.deepEqual(locale,[]);
 
     await page.evaluate(()=>{window.showSaveFilePicker=undefined;captureDraft=null;formDirty=false});
-    await page.click('[data-view="backup"]');
-    const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#saveFileBtn')]);
+    const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#saveBtn')]);
     assert.equal(dl.suggestedFilename(),'Repo_Atlas_catalogo.json');
     const contenuto=JSON.parse(require('fs').readFileSync(await dl.path(),'utf8'));assert(contenuto.repositories.some(r=>r.id==='idea:provaprova1'));
     await page.waitForSelector('#confirmDownload[open]');
